@@ -10,12 +10,19 @@
     "server:dev": "tsx src/server.ts",
     "server:watch": "tsx watch src/server.ts",
     "server:start": "node dist/server.js",
-    "server:inspect": "set DANGEROUSLY_OMIT_AUTH=true && npx @modelcontextprotocol/inspector npm run server:dev"
+    "server:inspect": "set DANGEROUSLY_OMIT_AUTH=true && npx @modelcontextprotocol/inspector npm run server:dev",
+    "client:dev": "tsx --watch src/client.ts"
   },
   "keywords": [],
   "type": "module",
   "dependencies": {
+    "@ai-sdk/google": "^4.0.128",
+    "@google/genai": "^3.6.1",
+    "@inquirer/prompts": "^8.8.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "ai": "^7.0.184",
+    "dotenv": "^18.0.10",
+    "groq-sdk": "^1.6.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
