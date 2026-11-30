@@ -89,7 +89,6 @@ server.registerResource("all-users", "users://all", {
         }
     }
 });
-
 // RESOURCE WITH PARAMS
 server.registerResource(
   "users-profile",
@@ -130,6 +129,94 @@ server.registerResource(
     }
   },
 );
+
+// 5. WORKING WITH PROMPTS
+server.registerPrompt("create-user-prompt", {
+    title: "Create new user prompt",
+    description: "Prompt to create new user for with some random data.",
+    argsSchema: {
+        name: z.string()
+    }
+}, async ({name}) => {
+        return {
+          messages: [
+            {
+              role: "user",
+              content: {
+                type: "text",
+                text: `Create a new user named ${name} using clearly fictional test data for the email, password, address, and age.`,
+              },
+            },
+          ],
+        };
+    }
+)
+
+// SAMPLING IS USED TO GENERATE RANDOM USER DATA ON THE SERVER (DEPRECATED)
+// server.registerTool("create-random-user", {
+//     title: "Create Random User",
+//     description: "Create a new user with random data.",
+//     annotations: {
+//         readOnlyHint: false,
+//         destructiveHint: false,
+//         idempotentHint: false,
+//         openWorldHint: true,
+//     }
+// }, async () => {
+//     const result = await server.server.request(
+//       {
+//         method: "sample",
+//         params: {
+//           messages: [
+//             {
+//               role: "user",
+//               content: {
+//                 type: "text",
+//                 text: "Create a new user with random data using clearly fictional data for name, email, address, age and password. The user data should be in clear json format to be used inside JSON.parse method.",
+//               },
+//             },
+//           ],
+//           maxTokens: 1024,
+//         },
+//       },
+//       CreateMessageResultSchema
+//     );
+
+//     if(result.content.type !== "text") {
+//         return {
+//           content: [
+//             {
+//               type: "text",
+//               text: "Something went wrong",
+//             }
+//           ],
+//         }
+//     }
+
+//     console.error("Result from sampling: ", result.content);
+    
+//     try {
+//         const userData = JSON.parse(result.content.text.trim().replace(/```json/g, "").replace(/```/g, "").trim());
+//         const userId = await createUser(userData);
+//         return {
+//           content: [
+//             {
+//               type: "text",
+//               text: `User created with id ${userId}`,
+//             },
+//           ],
+//         };
+//     } catch(e: any) {
+//         return {
+//           content: [
+//             {
+//               type: "text",
+//               text: "Something went wrong " + e.message
+//             },
+//           ],
+//         };
+//     }
+// })
 
 // 2. CONNECT TO TRANSPORT LAYER
 async function main() {

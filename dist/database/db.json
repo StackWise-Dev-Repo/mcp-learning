@@ -38,29 +38,5 @@
         "age": 29,
         "address": "Street 22, Gulberg III, Faisalabad",
         "password": "Pass#105Demo"
-    },
-    {
-        "id": "user_106",
-        "name": "Amad Ali",
-        "email": "ahmad.shopify.dev@gmail.com",
-        "password": "retetret",
-        "age": 22,
-        "address": "HMC Road Ahata, Taxila Punjab, Pakistan"
-    },
-    {
-        "id": "user_107",
-        "name": "Ali",
-        "email": "ali@example.com",
-        "password": "Pass1234",
-        "age": 28,
-        "address": "Lahore"
-    },
-    {
-        "id": "user_108",
-        "name": "Ali",
-        "email": "ali@example.com",
-        "password": "Pass1234",
-        "age": 28,
-        "address": "Lahore"
     }
 ]

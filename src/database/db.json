@@ -41,26 +41,18 @@
   },
   {
     "id": "user_106",
-    "name": "Amad Ali",
-    "email": "ahmad.shopify.dev@gmail.com",
-    "password": "retetret",
-    "age": 22,
-    "address": "HMC Road Ahata, Taxila Punjab, Pakistan"
+    "name": "jasmin fernandas",
+    "email": "Please provide email",
+    "password": "Please provide password",
+    "age": 0,
+    "address": "Please provide address"
   },
   {
     "id": "user_107",
-    "name": "Ali",
-    "email": "ali@example.com",
-    "password": "Pass1234",
-    "age": 28,
-    "address": "Lahore"
-  },
-  {
-    "id": "user_108",
-    "name": "Ali",
-    "email": "ali@example.com",
-    "password": "Pass1234",
-    "age": 28,
-    "address": "Lahore"
+    "name": "katherine",
+    "email": "katherine@example.com",
+    "password": "Password123",
+    "age": 30,
+    "address": "123 Main St"
   }
 ]
